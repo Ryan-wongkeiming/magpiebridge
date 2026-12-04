@@ -1,0 +1,734 @@
+/* Apple Golden Gate Design System — Web Companion for MagpieBridge Metaphysics
+ * Mirrors Metaphysics/Views/GoldenGateTheme.swift & Assets.xcassets/AccentColor.colorset:
+ * - Coastal fog grey-blue-taupe atmospheric canvas with subtle compass-ring depth
+ * - Restrained Liquid Glass cards (18px radius, frosted blur, specular top-leading edge)
+ * - Mineral accent palette (Slate, Amber Ochre, Jade Sage, Mineral Teal, Twilight Indigo, Plum Slate)
+ * - Serif editorial chapter headers & pull quotes
+ * - Automatic system appearance + explicit Light / Dark preview toggle
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Light Mode Coastal-Fog Canvas & Surface (rich tonal separation for glass refraction) */
+  --canvas-top: #D6E1E9;
+  --canvas-mid: #E5E8EC;
+  --canvas-bot: #E7DFD2;
+  --fog-glow: rgba(74, 103, 122, 0.22);
+  --ochre-glow: rgba(182, 107, 34, 0.16);
+  --jade-glow: rgba(46, 122, 93, 0.09);
+  --compass-ring: rgba(74, 103, 122, 0.11);
+
+  --glass-bg: rgba(252, 251, 248, 0.72);
+  --glass-bg-strong: rgba(253, 252, 250, 0.88);
+  --glass-pill-bg: rgba(252, 251, 248, 0.74);
+  --glass-specular: rgba(255, 255, 255, 0.88);
+  --glass-rim: rgba(22, 26, 32, 0.09);
+  --glass-shadow: 0 4px 18px rgba(24, 34, 44, 0.06), 0 14px 40px rgba(24, 34, 44, 0.05);
+
+  /* Typography */
+  --text-primary: rgba(22, 26, 32, 0.94);
+  --text-secondary: rgba(22, 26, 32, 0.70);
+  --text-tertiary: rgba(22, 26, 32, 0.50);
+
+  /* Mineral Palette (exact GoldenGateTheme light hexes + AccentColor) */
+  --slate: #4A677A;
+  --amber: #B66B22;
+  --jade: #2E7A5D;
+  --teal: #2A747C;
+  --indigo: #4C578A;
+  --plum: #6E557D;
+  --crimson: #A94438;
+  --btn-prominent-ink: #FFFFFF;
+
+  /* Geometry */
+  --radius-card: 18px;
+  --radius-inner: 13px;
+  --radius-chip: 8px;
+
+  /* Font Stacks */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-serif: "New York", ui-serif, Georgia, "Noto Serif TC", "Noto Serif SC", "Songti TC", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --canvas-top: #10151B;
+    --canvas-mid: #151B22;
+    --canvas-bot: #1D1916;
+    --fog-glow: rgba(74, 108, 134, 0.34);
+    --ochre-glow: rgba(227, 158, 82, 0.16);
+    --jade-glow: rgba(98, 195, 158, 0.10);
+    --compass-ring: rgba(137, 173, 196, 0.12);
+
+    --glass-bg: rgba(27, 33, 41, 0.72);
+    --glass-bg-strong: rgba(31, 37, 46, 0.88);
+    --glass-pill-bg: rgba(29, 35, 43, 0.72);
+    --glass-specular: rgba(255, 255, 255, 0.16);
+    --glass-rim: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 6px 22px rgba(0, 0, 0, 0.34), 0 16px 44px rgba(0, 0, 0, 0.28);
+
+    --text-primary: rgba(244, 243, 239, 0.94);
+    --text-secondary: rgba(244, 243, 239, 0.72);
+    --text-tertiary: rgba(244, 243, 239, 0.52);
+
+    --slate: #89ADC4;
+    --amber: #E39E52;
+    --jade: #62C39E;
+    --teal: #62BDC6;
+    --indigo: #94A0D8;
+    --plum: #B89EC9;
+    --crimson: #E07B6F;
+    --btn-prominent-ink: #0E1318;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas-top: #10151B;
+  --canvas-mid: #151B22;
+  --canvas-bot: #1D1916;
+  --fog-glow: rgba(74, 108, 134, 0.34);
+  --ochre-glow: rgba(227, 158, 82, 0.16);
+  --jade-glow: rgba(98, 195, 158, 0.10);
+  --compass-ring: rgba(137, 173, 196, 0.12);
+
+  --glass-bg: rgba(27, 33, 41, 0.72);
+  --glass-bg-strong: rgba(31, 37, 46, 0.88);
+  --glass-pill-bg: rgba(29, 35, 43, 0.72);
+  --glass-specular: rgba(255, 255, 255, 0.16);
+  --glass-rim: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 6px 22px rgba(0, 0, 0, 0.34), 0 16px 44px rgba(0, 0, 0, 0.28);
+
+  --text-primary: rgba(244, 243, 239, 0.94);
+  --text-secondary: rgba(244, 243, 239, 0.72);
+  --text-tertiary: rgba(244, 243, 239, 0.52);
+
+  --slate: #89ADC4;
+  --amber: #E39E52;
+  --jade: #62C39E;
+  --teal: #62BDC6;
+  --indigo: #94A0D8;
+  --plum: #B89EC9;
+  --crimson: #E07B6F;
+  --btn-prominent-ink: #0E1318;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  line-height: 1.65;
+  background-color: var(--canvas-mid);
+  background-image:
+    radial-gradient(760px 540px at 8% 0%, var(--fog-glow), transparent 72%),
+    radial-gradient(640px 520px at 94% 88%, var(--ochre-glow), transparent 68%),
+    radial-gradient(520px 420px at 50% 42%, var(--jade-glow), transparent 74%),
+    linear-gradient(155deg, var(--canvas-top) 0%, var(--canvas-mid) 52%, var(--canvas-bot) 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Subtle Luo Pan geometric watermark behind frosted cards so backdrop-filter genuinely refracts */
+body::before {
+  content: "";
+  position: fixed;
+  top: -110px;
+  right: -120px;
+  width: 560px;
+  height: 560px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.75;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none'%3E%3Ccircle cx='200' cy='200' r='186' stroke='%234A677A' stroke-opacity='0.16' stroke-width='1'/%3E%3Ccircle cx='200' cy='200' r='154' stroke='%23B66B22' stroke-opacity='0.14' stroke-width='1' stroke-dasharray='3 6'/%3E%3Ccircle cx='200' cy='200' r='118' stroke='%234A677A' stroke-opacity='0.15' stroke-width='1'/%3E%3Ccircle cx='200' cy='200' r='74' stroke='%232E7A5D' stroke-opacity='0.14' stroke-width='1'/%3E%3Cline x1='200' y1='10' x2='200' y2='390' stroke='%234A677A' stroke-opacity='0.11' stroke-width='1'/%3E%3Cline x1='10' y1='200' x2='390' y2='200' stroke='%234A677A' stroke-opacity='0.11' stroke-width='1'/%3E%3Cline x1='66' y1='66' x2='334' y2='334' stroke='%23B66B22' stroke-opacity='0.09' stroke-width='1'/%3E%3Cline x1='334' y1='66' x2='66' y2='334' stroke='%23B66B22' stroke-opacity='0.09' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* Top Glass Navigation, Language & Appearance Switcher */
+.gg-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.gg-nav-pills,
+.gg-controls-group,
+.gg-lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--text-secondary);
+  background: var(--glass-pill-bg);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-specular);
+  cursor: pointer;
+  transition: transform 0.16s ease, color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.gg-pill:hover {
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.gg-pill.active,
+.gg-pill[aria-current="page"],
+.gg-pill[aria-pressed="true"] {
+  color: var(--slate);
+  border-color: color-mix(in srgb, var(--slate) 42%, transparent);
+  background: color-mix(in srgb, var(--slate) 16%, var(--glass-pill-bg));
+}
+
+.gg-theme-btn {
+  color: var(--amber);
+  border-color: color-mix(in srgb, var(--amber) 30%, var(--glass-rim));
+}
+
+/* Restrained Liquid Glass Card (GoldenGateCardModifier) */
+.gg-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-radius: var(--radius-card);
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-specular), var(--glass-shadow);
+}
+
+.gg-card--ochre {
+  background: color-mix(in srgb, var(--amber) 9%, var(--glass-bg));
+  border-color: color-mix(in srgb, var(--amber) 28%, var(--glass-rim));
+}
+
+.gg-card--slate {
+  background: color-mix(in srgb, var(--slate) 8%, var(--glass-bg));
+  border-color: color-mix(in srgb, var(--slate) 26%, var(--glass-rim));
+}
+
+.gg-card--jade {
+  background: color-mix(in srgb, var(--jade) 8%, var(--glass-bg));
+  border-color: color-mix(in srgb, var(--jade) 25%, var(--glass-rim));
+}
+
+.gg-card--teal {
+  background: color-mix(in srgb, var(--teal) 8%, var(--glass-bg));
+  border-color: color-mix(in srgb, var(--teal) 25%, var(--glass-rim));
+}
+
+.gg-card--indigo {
+  background: color-mix(in srgb, var(--indigo) 8%, var(--glass-bg));
+  border-color: color-mix(in srgb, var(--indigo) 25%, var(--glass-rim));
+}
+
+.gg-card--plum {
+  background: color-mix(in srgb, var(--plum) 8%, var(--glass-bg));
+  border-color: color-mix(in srgb, var(--plum) 25%, var(--glass-rim));
+}
+
+/* Hero Identity Header */
+.gg-hero-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.gg-app-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--glass-specular);
+}
+
+.gg-icon-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .gg-icon-light {
+    display: none;
+  }
+  html:not([data-theme="light"]) .gg-icon-dark {
+    display: block;
+  }
+}
+
+html[data-theme="dark"] .gg-icon-light {
+  display: none;
+}
+html[data-theme="dark"] .gg-icon-dark {
+  display: block;
+}
+html[data-theme="light"] .gg-icon-light {
+  display: block;
+}
+html[data-theme="light"] .gg-icon-dark {
+  display: none;
+}
+
+/* Trust / Summary Badge Strip */
+.gg-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+
+.gg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate);
+  background: color-mix(in srgb, var(--slate) 11%, var(--glass-bg-strong));
+  border: 1px solid color-mix(in srgb, var(--slate) 22%, transparent);
+}
+
+.gg-badge--jade {
+  color: var(--jade);
+  background: color-mix(in srgb, var(--jade) 12%, var(--glass-bg-strong));
+  border-color: color-mix(in srgb, var(--jade) 24%, transparent);
+}
+
+.gg-badge--amber {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 12%, var(--glass-bg-strong));
+  border-color: color-mix(in srgb, var(--amber) 24%, transparent);
+}
+
+.gg-badge--teal {
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 12%, var(--glass-bg-strong));
+  border-color: color-mix(in srgb, var(--teal) 24%, transparent);
+}
+
+/* Editorial Eyebrow & Chapter Header (GoldenGateEyebrow / GoldenGateChapterHeader) */
+.gg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+
+.gg-eyebrow--slate { color: var(--slate); }
+.gg-eyebrow--jade { color: var(--jade); }
+.gg-eyebrow--teal { color: var(--teal); }
+.gg-eyebrow--indigo { color: var(--indigo); }
+.gg-eyebrow--plum { color: var(--plum); }
+
+h1, .gg-serif-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+}
+
+h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2.08rem);
+}
+
+.gg-chapter-divider {
+  height: 1px;
+  background: color-mix(in srgb, var(--slate) 22%, transparent);
+  margin: 10px 0 16px;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+}
+
+.gg-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--slate) 16%, transparent);
+}
+
+h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 16px 0 6px;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+}
+
+p:last-child,
+ul:last-child {
+  margin-bottom: 0;
+}
+
+ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: var(--text-secondary);
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+a {
+  color: var(--slate);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--slate) 10%, transparent);
+  color: var(--text-primary);
+}
+
+/* GoldenGatePullQuote */
+.gg-pull-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.56;
+  color: var(--text-primary);
+  padding: 13px 16px;
+  border-radius: var(--radius-inner);
+  background: color-mix(in srgb, var(--amber) 11%, var(--glass-bg-strong));
+  border: 1px solid color-mix(in srgb, var(--amber) 20%, transparent);
+  margin: 14px 0 16px;
+}
+
+/* GoldenGateMentorBridge */
+.gg-mentor-bridge {
+  border-left: 3px solid color-mix(in srgb, var(--slate) 60%, transparent);
+  padding: 5px 0 5px 14px;
+  margin: 12px 0 14px;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.gg-mentor-bridge--teal {
+  border-left-color: color-mix(in srgb, var(--teal) 65%, transparent);
+}
+
+/* 4-Lens Mineral Grid */
+.gg-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 11px;
+  margin: 16px 0 6px;
+}
+
+.gg-well {
+  padding: 14px 15px;
+  border-radius: var(--radius-inner);
+  background: color-mix(in srgb, var(--slate) 7%, var(--glass-bg-strong));
+  border: 1px solid color-mix(in srgb, var(--slate) 16%, transparent);
+}
+
+.gg-well--indigo {
+  background: color-mix(in srgb, var(--indigo) 8%, var(--glass-bg-strong));
+  border-color: color-mix(in srgb, var(--indigo) 22%, transparent);
+}
+
+.gg-well--jade {
+  background: color-mix(in srgb, var(--jade) 8%, var(--glass-bg-strong));
+  border-color: color-mix(in srgb, var(--jade) 22%, transparent);
+}
+
+.gg-well--teal {
+  background: color-mix(in srgb, var(--teal) 8%, var(--glass-bg-strong));
+  border-color: color-mix(in srgb, var(--teal) 22%, transparent);
+}
+
+.gg-well--plum {
+  background: color-mix(in srgb, var(--plum) 8%, var(--glass-bg-strong));
+  border-color: color-mix(in srgb, var(--plum) 22%, transparent);
+}
+
+.gg-well-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.gg-well-copy {
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Curated App Store Screenshot Preview Strip */
+.gg-preview-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.gg-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--slate) 6%, var(--glass-bg-strong));
+  border: 1px solid color-mix(in srgb, var(--slate) 18%, transparent);
+}
+
+.gg-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(16, 22, 30, 0.16);
+  border: 1px solid var(--glass-specular);
+}
+
+.gg-shot-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.gg-shot-caption {
+  font-size: 12.2px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Modular Accordion FAQ Cards */
+.gg-faq-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+details.gg-faq-item {
+  border-radius: var(--radius-card);
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 var(--glass-specular), var(--glass-shadow);
+  padding: 18px 22px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+details.gg-faq-item[open] {
+  background: color-mix(in srgb, var(--teal) 7%, var(--glass-bg));
+  border-color: color-mix(in srgb, var(--teal) 28%, var(--glass-rim));
+}
+
+details.gg-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-serif);
+  font-size: 1.07rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+details.gg-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.gg-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
+  transition: transform 0.18s ease;
+}
+
+details.gg-faq-item[open] summary::after {
+  content: "−";
+}
+
+details.gg-faq-item .gg-faq-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--slate) 14%, transparent);
+}
+
+/* Buttons (GoldenGateButtonModifier) */
+.gg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.gg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.gg-btn:hover {
+  transform: translateY(-1px);
+}
+
+.gg-btn--prominent {
+  background: var(--slate);
+  color: var(--btn-prominent-ink);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--slate) 30%, transparent);
+}
+
+.gg-btn--glass {
+  color: var(--slate);
+  background: color-mix(in srgb, var(--slate) 11%, var(--glass-pill-bg));
+  border: 1px solid color-mix(in srgb, var(--slate) 32%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Multilingual sections */
+[data-lang-section] {
+  display: none;
+}
+
+[data-lang-section].is-active {
+  display: block;
+}
+
+.gg-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--jade);
+  background: color-mix(in srgb, var(--jade) 13%, transparent);
+  margin-bottom: 10px;
+}
+
+footer {
+  margin-top: 28px;
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 780px) {
+  .gg-preview-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gg-card {
+    padding: 20px 18px;
+  }
+  details.gg-faq-item {
+    padding: 16px 18px;
+  }
+  .gg-hero-head {
+    align-items: flex-start;
+  }
+  .gg-app-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 13px;
+  }
+}

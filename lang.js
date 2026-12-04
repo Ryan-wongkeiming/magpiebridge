@@ -233,7 +233,7 @@
   }
 
   function buildAppStoreUrl(ascId, attr) {
-    var cleanId = ascId || "PENDING_EXEC_ASC_ID";
+    var cleanId = ascId || "6842860522";
     var q = new URLSearchParams();
     q.set("pt", attr.pt || DEFAULT_PROVIDER_TOKEN);
     q.set("ct", attr.ct || DEFAULT_CAMPAIGN_TOKEN);
@@ -243,10 +243,10 @@
 
   function applyAppStoreAttribution(attr) {
     var ctaLinks = document.querySelectorAll("[data-appstore-link]");
-    var previewUrl = buildAppStoreUrl("PENDING_EXEC_ASC_ID", attr);
+    var previewUrl = buildAppStoreUrl("6842860522", attr);
     for (var i = 0; i < ctaLinks.length; i++) {
       var cta = ctaLinks[i];
-      var ascId = cta.getAttribute("data-asc-id") || "PENDING_EXEC_ASC_ID";
+      var ascId = cta.getAttribute("data-asc-id") || "6842860522";
       var fullUrl = buildAppStoreUrl(ascId, attr);
       cta.setAttribute("data-attributed-url", fullUrl);
       if (/^\d+$/.test(ascId)) {

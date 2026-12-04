@@ -11,7 +11,7 @@
       navHome: "MagpieBridge",
       navPrivacy: "Privacy Policy",
       navSupport: "Support & FAQ",
-      footerBrand: "\u00a9 2026 MagpieBridge Metaphysics",
+      footerBrand: "\u00a9 2026 MagpieBridge: Almanac & BaZi",
       footerTag: "iPhone & iPad",
       themeToDark: "Dark Fog",
       themeToLight: "Daylight Fog"
@@ -20,25 +20,25 @@
       navHome: "MagpieBridge",
       navPrivacy: "Chính Sách Bảo Mật",
       navSupport: "Hỗ Trợ & Hỏi Đáp",
-      footerBrand: "\u00a9 2026 MagpieBridge Huyền Học",
+      footerBrand: "\u00a9 2026 MagpieBridge: Lịch & Bản Mệnh",
       footerTag: "iPhone & iPad",
       themeToDark: "Sương Đêm",
       themeToLight: "Sương Sáng"
     },
     "zh-Hant": {
-      navHome: "鵲橋玄學",
+      navHome: "鵲橋：通勝八字與羅盤風水",
       navPrivacy: "隱私權政策",
       navSupport: "支援與常見問題",
-      footerBrand: "\u00a9 2026 鵲橋玄學",
+      footerBrand: "\u00a9 2026 鵲橋：通勝八字與羅盤風水",
       footerTag: "iPhone 與 iPad",
       themeToDark: "夜霧深色",
       themeToLight: "晨霧淺色"
     },
     "zh-Hans": {
-      navHome: "鹊桥玄学",
+      navHome: "鹊桥：通胜八字与罗盘风水",
       navPrivacy: "隐私政策",
       navSupport: "支持与常见问题",
-      footerBrand: "\u00a9 2026 鹊桥玄学",
+      footerBrand: "\u00a9 2026 鹊桥：通胜八字与罗盘风水",
       footerTag: "iPhone 与 iPad",
       themeToDark: "夜雾深色",
       themeToLight: "晨雾浅色"

@@ -646,6 +646,10 @@ details.gg-faq-item .gg-faq-body {
   margin-top: 18px;
 }
 
+.gg-actions--hero {
+  margin: 14px 0 18px;
+}
+
 .gg-btn {
   display: inline-flex;
   align-items: center;
@@ -717,18 +721,55 @@ footer {
 }
 
 @media (max-width: 600px) {
+  main {
+    padding: 14px 14px 48px;
+  }
+  .gg-topbar {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .gg-nav-pills,
+  .gg-controls-group,
+  .gg-lang-pills {
+    gap: 6px;
+  }
+  .gg-pill {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
   .gg-card {
-    padding: 20px 18px;
+    padding: 18px 16px;
   }
   details.gg-faq-item {
     padding: 16px 18px;
   }
   .gg-hero-head {
     align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .gg-hero-head h1 {
+    font-size: 1.5rem;
+    line-height: 1.2;
   }
   .gg-app-icon {
     width: 56px;
     height: 56px;
     border-radius: 13px;
+  }
+  .gg-actions--hero {
+    margin: 12px 0 14px;
+    gap: 8px;
+  }
+  .gg-actions--hero .gg-btn--prominent {
+    width: 100%;
+    min-height: 46px;
+  }
+  .gg-actions--hero .gg-btn--glass {
+    flex: 1 1 calc(50% - 4px);
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 13px;
+    text-align: center;
   }
 }

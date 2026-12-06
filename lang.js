@@ -242,6 +242,7 @@
   }
 
   function applyAppStoreAttribution(attr) {
+    var isStoreLive = DEFAULT_PROVIDER_TOKEN !== "PENDING_EXEC_PT";
     var ctaLinks = document.querySelectorAll("[data-appstore-link]");
     var previewUrl = buildAppStoreUrl("6842860522", attr);
     for (var i = 0; i < ctaLinks.length; i++) {
@@ -249,7 +250,9 @@
       var ascId = cta.getAttribute("data-asc-id") || "6842860522";
       var fullUrl = buildAppStoreUrl(ascId, attr);
       cta.setAttribute("data-attributed-url", fullUrl);
-      if (/^\d+$/.test(ascId)) {
+      // Stage 0A (Pre-Launch): keep #store-pending-exec until v1.0 is Ready for Sale
+      // and DEFAULT_PROVIDER_TOKEN is replaced with the live ASC Provider Token (Stage 0B).
+      if (isStoreLive && /^\d+$/.test(ascId)) {
         cta.setAttribute("href", fullUrl);
         cta.setAttribute("rel", "noopener noreferrer");
       }

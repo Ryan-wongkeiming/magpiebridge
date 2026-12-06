@@ -5,7 +5,23 @@
  * - Mineral accent palette (Slate, Amber Ochre, Jade Sage, Mineral Teal, Twilight Indigo, Plum Slate)
  * - Serif editorial chapter headers & pull quotes
  * - Automatic system appearance + explicit Light / Dark preview toggle
+ *
+ * Table of Contents:
+ *   01. Design Tokens & Appearance Modes
+ *   02. Base Canvas, Atmospheric Luo Pan Layer & Layout
+ *   03. Top Navigation, Language & Theme Switcher
+ *   04. Liquid Glass Cards & Tinted Variants
+ *   05. Hero Header, Icons, Badges & Typography
+ *   06. Editorial Callouts & 4-Lens Mineral Grid
+ *   07. App Store Screenshot Preview Strip
+ *   08. Accordion FAQ Cards
+ *   09. Buttons, Multilingual Containers & Footer
+ *   10. Responsive Breakpoints
  */
+
+/* ==========================================================================
+   01. Design Tokens & Appearance Modes
+   ========================================================================== */
 
 :root {
   color-scheme: light dark;
@@ -118,6 +134,10 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 
+/* ==========================================================================
+   02. Base Canvas, Atmospheric Luo Pan Layer & Layout
+   ========================================================================== */
+
 * {
   box-sizing: border-box;
 }
@@ -167,7 +187,10 @@ main {
   padding: 28px 20px 64px;
 }
 
-/* Top Glass Navigation, Language & Appearance Switcher */
+/* ==========================================================================
+   03. Top Navigation, Language & Theme Switcher
+   ========================================================================== */
+
 .gg-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -224,7 +247,10 @@ main {
   border-color: color-mix(in srgb, var(--amber) 30%, var(--glass-rim));
 }
 
-/* Restrained Liquid Glass Card (GoldenGateCardModifier) */
+/* ==========================================================================
+   04. Liquid Glass Cards & Tinted Variants (GoldenGateCardModifier)
+   ========================================================================== */
+
 .gg-card {
   position: relative;
   background: var(--glass-bg);
@@ -267,7 +293,10 @@ main {
   border-color: color-mix(in srgb, var(--plum) 25%, var(--glass-rim));
 }
 
-/* Hero Identity Header */
+/* ==========================================================================
+   05. Hero Header, Icons, Badges & Typography
+   ========================================================================== */
+
 .gg-hero-head {
   display: flex;
   align-items: center;
@@ -453,6 +482,10 @@ code {
   color: var(--text-primary);
 }
 
+/* ==========================================================================
+   06. Editorial Callouts & 4-Lens Mineral Grid
+   ========================================================================== */
+
 /* GoldenGatePullQuote */
 .gg-pull-quote {
   font-family: var(--font-serif);
@@ -529,7 +562,10 @@ code {
   margin: 0;
 }
 
-/* Curated App Store Screenshot Preview Strip */
+/* ==========================================================================
+   07. App Store Screenshot Preview Strip
+   ========================================================================== */
+
 .gg-preview-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -538,6 +574,7 @@ code {
 }
 
 .gg-shot {
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -571,7 +608,10 @@ code {
   margin: 0;
 }
 
-/* Modular Accordion FAQ Cards */
+/* ==========================================================================
+   08. Accordion FAQ Cards
+   ========================================================================== */
+
 .gg-faq-stack {
   display: flex;
   flex-direction: column;
@@ -637,6 +677,10 @@ details.gg-faq-item .gg-faq-body {
   padding-top: 12px;
   border-top: 1px solid color-mix(in srgb, var(--slate) 14%, transparent);
 }
+
+/* ==========================================================================
+   09. Buttons, Multilingual Containers & Footer
+   ========================================================================== */
 
 /* Buttons (GoldenGateButtonModifier) */
 .gg-actions {
@@ -713,6 +757,10 @@ footer {
   justify-content: space-between;
   gap: 8px;
 }
+
+/* ==========================================================================
+   10. Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
 
 @media (max-width: 780px) {
   .gg-preview-strip {

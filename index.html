@@ -6,12 +6,14 @@
   <title>MagpieBridge: Almanac &amp; BaZi — Daily Timing, Luo Pan &amp; Living Mirrors</title>
   <meta name="description" content="MagpieBridge Metaphysics weaves a 201-year solar-term Almanac, 24-Mountain Luo Pan, Period 9 Flying Stars, and on-device Face &amp; Palm mirrors into one calm story.">
   <link rel="canonical" href="https://ryan-wongkeiming.github.io/magpiebridge/">
-  <!-- Replace 6842860522 with the numeric App Store Connect Apple ID once generated -->
-  <script id="smart-app-banner-guard" data-asc-id="6842860522">
+  <!-- Smart App Banner Guard (Stage 0A: suppressed while data-provider-token is PENDING_EXEC_PT; Stage 0B: active once replaced & when attribution params absent) -->
+  <script id="smart-app-banner-guard" data-asc-id="6842860522" data-provider-token="PENDING_EXEC_PT">
     (function(){
       try {
         var el = document.getElementById("smart-app-banner-guard");
         var ascId = el ? el.getAttribute("data-asc-id") : "";
+        var providerToken = el ? el.getAttribute("data-provider-token") : "";
+        if (!providerToken || providerToken === "PENDING_EXEC_PT") return;
         if (!/^\d+$/.test(ascId)) return;
         var p = new URLSearchParams(window.location.search);
         var hasAttr = !!(p.get("ct") || p.get("pt") || p.get("utm_source") || p.get("utm_campaign"));
@@ -32,6 +34,7 @@
       } catch (_) {}
     })();
   </script>
+  <!-- App Icons & Social OpenGraph Metadata -->
   <link rel="icon" type="image/png" href="./app-icon.png">
   <link rel="apple-touch-icon" href="./app-icon.png">
   <meta property="og:type" content="website">
@@ -43,6 +46,7 @@
   <meta name="twitter:title" content="MagpieBridge Metaphysics — Calm Almanac, Luo Pan &amp; Self">
   <meta name="twitter:description" content="201-year solar-term Almanac, 24-Mountain Luo Pan, Period 9 Flying Stars, and 100% on-device Face &amp; Dual-Palm mirrors for iPhone and iPad. Data Not Collected.">
   <meta name="twitter:image" content="https://ryan-wongkeiming.github.io/magpiebridge/app-icon.png">
+  <!-- Pre-Paint Theme Hydrator & Golden Gate Assets -->
   <script>
     (function(){try{var t=localStorage.getItem("magpiebridge_docs_theme")||sessionStorage.getItem("magpiebridge_docs_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();
   </script>
@@ -55,6 +59,7 @@
   data-title-zh-hant="鵲橋：通勝八字與羅盤風水 — 節氣通勝、二十四山羅盤與掌面合參"
   data-title-zh-hans="鹊桥：通胜八字与罗盘风水 — 节气通胜、二十四山罗盘与掌面合参">
   <main>
+    <!-- Global Navigation, Locale & Appearance Bar -->
     <header class="gg-topbar">
       <nav class="gg-nav-pills" aria-label="Primary">
         <a class="gg-pill" href="./index.html" aria-current="page" data-preserve-lang data-i18n-chrome="navHome">MagpieBridge</a>
@@ -72,7 +77,9 @@
       </div>
     </header>
 
-    <!-- ENGLISH -->
+    <!-- =======================================================================
+         LOCALE 1: ENGLISH (en)
+         ======================================================================= -->
     <div data-lang-section="en" class="is-active">
       <section class="gg-card gg-card--ochre">
         <div class="gg-hero-head">
@@ -132,7 +139,7 @@
           Every surface pairs coastal-fog mineral glass with structured classical guidance—built for thoughtful reading on both iPhone and iPad.
         </p>
         <div class="gg-preview-strip">
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/01_almanac.avif" type="image/avif">
               <img src="./previews/01_almanac.jpg" width="442" height="960" alt="Today Almanac and 12 Double-Hours timeline screen" loading="lazy">
@@ -142,7 +149,7 @@
               <p class="gg-shot-caption">Solar-term story beat, daily suitabilities, and live 12 Double-Hours flow.</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/02_story.avif" type="image/avif">
               <img src="./previews/02_story.jpg" width="442" height="960" alt="5-Act Life Story synthesis screen" loading="lazy">
@@ -152,7 +159,7 @@
               <p class="gg-shot-caption">Four Reader Voices, interactive 33-term glossary, and PDF book export.</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/04_face.avif" type="image/avif">
               <img src="./previews/04_face.jpg" width="442" height="960" alt="Face Three Stops on-device measurement screen" loading="lazy">
@@ -162,7 +169,7 @@
               <p class="gg-shot-caption">Upper, middle, and lower facial balance read privately on device.</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/06_luopan.avif" type="image/avif">
               <img src="./previews/06_luopan.jpg" width="442" height="960" alt="Stabilized 24-Mountain Luo Pan compass screen" loading="lazy">
@@ -191,7 +198,9 @@
       </section>
     </div>
 
-    <!-- VIETNAMESE -->
+    <!-- =======================================================================
+         LOCALE 2: VIETNAMESE (vi)
+         ======================================================================= -->
     <div data-lang-section="vi">
       <section class="gg-card gg-card--ochre">
         <div class="gg-hero-head">
@@ -251,7 +260,7 @@
           Chất liệu sương mai phối cùng sắc khoáng tự nhiên giúp việc đọc Thông Thư, đối chiếu diện tướng và đo hướng nhà luôn dịu mắt trên iPhone và iPad.
         </p>
         <div class="gg-preview-strip">
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/01_almanac.avif" type="image/avif">
               <img src="./previews/01_almanac.jpg" width="442" height="960" alt="Màn hình Thông Thư Hôm Nay và 12 Canh Giờ" loading="lazy">
@@ -261,7 +270,7 @@
               <p class="gg-shot-caption">Tiết khí, việc nên – nên tránh và dòng chảy 12 Canh Giờ.</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/02_story.avif" type="image/avif">
               <img src="./previews/02_story.jpg" width="442" height="960" alt="Màn hình Luận Giải 5 Hồi" loading="lazy">
@@ -271,7 +280,7 @@
               <p class="gg-shot-caption">Bốn giọng đọc biên tập, từ điển 33 thuật ngữ và xuất sách PDF.</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/04_face.avif" type="image/avif">
               <img src="./previews/04_face.jpg" width="442" height="960" alt="Màn hình Gương Mặt Tam Đình trên thiết bị" loading="lazy">
@@ -281,7 +290,7 @@
               <p class="gg-shot-caption">Đo tỷ lệ Thượng – Trung – Hạ Đình ngay trên máy, không lưu ảnh.</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/06_luopan.avif" type="image/avif">
               <img src="./previews/06_luopan.jpg" width="442" height="960" alt="Màn hình La Kinh 24 Sơn ổn định" loading="lazy">
@@ -310,7 +319,9 @@
       </section>
     </div>
 
-    <!-- TRADITIONAL CHINESE -->
+    <!-- =======================================================================
+         LOCALE 3: TRADITIONAL CHINESE (zh-Hant)
+         ======================================================================= -->
     <div data-lang-section="zh-Hant">
       <section class="gg-card gg-card--ochre">
         <div class="gg-hero-head">
@@ -370,7 +381,7 @@
           以晨霧礦石色系承載古典結構，專為 iPhone 與 iPad 的日常靜心閱讀打造。
         </p>
         <div class="gg-preview-strip">
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/01_almanac.avif" type="image/avif">
               <img src="./previews/01_almanac.jpg" width="442" height="960" alt="今日通勝與十二時辰氣場軸畫面" loading="lazy">
@@ -380,7 +391,7 @@
               <p class="gg-shot-caption">節氣物語、日建宜忌與即時十二時辰時鐘。</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/02_story.avif" type="image/avif">
               <img src="./previews/02_story.jpg" width="442" height="960" alt="五幕人生全書整合畫面" loading="lazy">
@@ -390,7 +401,7 @@
               <p class="gg-shot-caption">四種閱卷語調、33 組術語辭典與 PDF 匯出。</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/04_face.avif" type="image/avif">
               <img src="./previews/04_face.jpg" width="442" height="960" alt="本機端面相三停量測畫面" loading="lazy">
@@ -400,7 +411,7 @@
               <p class="gg-shot-caption">本機端量測上中下停比例，不保存原始照片。</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/06_luopan.avif" type="image/avif">
               <img src="./previews/06_luopan.jpg" width="442" height="960" alt="二十四山防抖羅盤畫面" loading="lazy">
@@ -429,7 +440,9 @@
       </section>
     </div>
 
-    <!-- SIMPLIFIED CHINESE -->
+    <!-- =======================================================================
+         LOCALE 4: SIMPLIFIED CHINESE (zh-Hans)
+         ======================================================================= -->
     <div data-lang-section="zh-Hans">
       <section class="gg-card gg-card--ochre">
         <div class="gg-hero-head">
@@ -489,7 +502,7 @@
           以晨雾矿石色系承载古典结构，专为 iPhone 与 iPad 的日常静心阅读打造。
         </p>
         <div class="gg-preview-strip">
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/01_almanac.avif" type="image/avif">
               <img src="./previews/01_almanac.jpg" width="442" height="960" alt="今日通胜与十二时辰气场轴画面" loading="lazy">
@@ -499,7 +512,7 @@
               <p class="gg-shot-caption">节气物语、日建宜忌与即时十二时辰时钟。</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/02_story.avif" type="image/avif">
               <img src="./previews/02_story.jpg" width="442" height="960" alt="五幕人生全书整合画面" loading="lazy">
@@ -509,7 +522,7 @@
               <p class="gg-shot-caption">四种阅卷语调、33 组术语辞典与 PDF 导出。</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/04_face.avif" type="image/avif">
               <img src="./previews/04_face.jpg" width="442" height="960" alt="本机端面相三停量测画面" loading="lazy">
@@ -519,7 +532,7 @@
               <p class="gg-shot-caption">本机端量测上中下停比例，不保存原始照片。</p>
             </figcaption>
           </figure>
-          <figure class="gg-shot" style="margin:0;">
+          <figure class="gg-shot">
             <picture>
               <source srcset="./previews/06_luopan.avif" type="image/avif">
               <img src="./previews/06_luopan.jpg" width="442" height="960" alt="二十四山防抖罗盘画面" loading="lazy">
@@ -548,6 +561,9 @@
       </section>
     </div>
 
+    <!-- =======================================================================
+         PRE-RELEASE STAGING BANNER (Remove upon live ASC Release for Sale)
+         ======================================================================= -->
     <section id="store-pending-exec" class="gg-card gg-card--slate">
       <div data-lang-section="en" class="is-active">
         <div class="gg-eyebrow gg-eyebrow--slate">App Store Release Status</div>
